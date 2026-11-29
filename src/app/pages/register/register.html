@@ -8,16 +8,33 @@
         <mat-form-field class="full-width">
           <mat-label>Nome Completo</mat-label>
           <input matInput formControlName="fullName" placeholder="Digite seu nome completo" />
+          <!-- O ?. acessa a propriedade somente se o valor anterior (resultado de form.get('fullName')) existir, evitando erro quando ele for null ou undefined. -->
+          @if (form.get('fullName')?.errors?.['required']) {
+            <mat-error>O nome completo é obrigatório</mat-error>
+          }
+          @if (form.get('fullName')?.errors?.['minlength']) {
+            <mat-error>Cadastre um nome com mais de 3 letras</mat-error>
+          }
         </mat-form-field>
         <mat-form-field class="full-width">
           <mat-label>Email</mat-label>
-          <input matInput formControlName="email" placeholder="Digite o seu email" />
+          <input matInput formControlName="email" placeholder="Digite o seu e-mail" />
+          @if (form.get('email')?.errors?.['required']) {
+            <mat-error>O cadastro do e-mail é obrigatório</mat-error>
+          }
+          @if (form.get('email')?.errors?.['email']) {
+            <mat-error>Este e-mail é inválido</mat-error>
+          }
         </mat-form-field>
-        <input-password-field [control]="passwordControl"></input-password-field> <!-- Injetando o componente password-field -->
+        <!-- Componente pai passando o controle password para o componente filho injetado -->
+        <input-password-field [control]="passwordControl"></input-password-field>
+        <!-- Injetando o componente password-field -->
       </form>
     </mat-card-content>
     <mat-card-actions>
-      <button matButton="elevated" class="full-width" [disabled]="form.invalid" (click)="submit()">Cadastrar</button>
+      <button matButton="elevated" class="full-width" [disabled]="form.invalid" (click)="submit()">
+        Cadastrar
+      </button>
     </mat-card-actions>
   </mat-card>
 </div>
