@@ -8,7 +8,6 @@
         <mat-form-field class="full-width">
           <mat-label>Nome Completo</mat-label>
           <input matInput formControlName="fullName" placeholder="Digite seu nome completo" />
-          <!-- O ?. acessa a propriedade somente se o valor anterior (resultado de form.get('fullName')) existir, evitando erro quando ele for null ou undefined. -->
           @if (fullNameErrors) {
             <mat-error>{{ fullNameErrors }}</mat-error>
           }
@@ -20,9 +19,7 @@
             <mat-error>{{ emailErrors }}</mat-error>
           }
         </mat-form-field>
-        <!-- Componente pai passando o controle password para o componente filho injetado -->
         <input-password-field [control]="passwordControl"></input-password-field>
-        <!-- Injetando o componente password-field -->
       </form>
     </mat-card-content>
     <mat-card-actions>

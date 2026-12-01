@@ -6,7 +6,13 @@ import { MatInputModule } from '@angular/material/input';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
-  imports: [MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule, ReactiveFormsModule],
+  imports: [
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+    ReactiveFormsModule,
+  ],
   selector: 'input-password-field',
   styleUrl: './password-field.scss',
   templateUrl: './password-field.html',
@@ -14,10 +20,17 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 export class PasswordField {
   hide = signal(true);
 
-  @Input({required: true}) control!: FormControl; // Lógica para o filho receber o controle password do tipo FormControl (uma ponte)
+  @Input({ required: true }) control!: FormControl;
 
-  clickEvent(event: MouseEvent) { 
-    this.hide.set(!this.hide()); // alterna visibilidade
+  get passwordError(): string | null {
+    const passwordControl = this.control;
+    if (passwordControl?.hasError('required')) return 'O cadastro da senha é obrigatório';
+    if (passwordControl?.hasError('minlength')) return 'Cadastre uma senha com no mínimo 6 dígitos';
+    return null;
+  }
+
+  clickEvent(event: MouseEvent) {
+    this.hide.set(!this.hide());
     event.stopPropagation();
   }
 }

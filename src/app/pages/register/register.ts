@@ -37,12 +37,11 @@ export class Register {
     this.form = this.formBuilder.group({
       fullName: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.email]],
-      password: ['', Validators.required],
+      password: ['', [Validators.required, Validators.minLength(6)]],
     });
   }
 
   get passwordControl(): FormControl {
-    // A lógica para o componente pai fornece o controle password do tipo FormControl para o filho.
     return this.form.get('password') as FormControl;
   }
 
