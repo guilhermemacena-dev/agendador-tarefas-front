@@ -9,21 +9,15 @@
           <mat-label>Nome Completo</mat-label>
           <input matInput formControlName="fullName" placeholder="Digite seu nome completo" />
           <!-- O ?. acessa a propriedade somente se o valor anterior (resultado de form.get('fullName')) existir, evitando erro quando ele for null ou undefined. -->
-          @if (form.get('fullName')?.errors?.['required']) {
-            <mat-error>O nome completo é obrigatório</mat-error>
-          }
-          @if (form.get('fullName')?.errors?.['minlength']) {
-            <mat-error>Cadastre um nome com mais de 3 letras</mat-error>
+          @if (fullNameErrors) {
+            <mat-error>{{ fullNameErrors }}</mat-error>
           }
         </mat-form-field>
         <mat-form-field class="full-width">
           <mat-label>Email</mat-label>
           <input matInput formControlName="email" placeholder="Digite o seu e-mail" />
-          @if (form.get('email')?.errors?.['required']) {
-            <mat-error>O cadastro do e-mail é obrigatório</mat-error>
-          }
-          @if (form.get('email')?.errors?.['email']) {
-            <mat-error>Este e-mail é inválido</mat-error>
+          @if (emailErrors) {
+            <mat-error>{{ emailErrors }}</mat-error>
           }
         </mat-form-field>
         <!-- Componente pai passando o controle password para o componente filho injetado -->

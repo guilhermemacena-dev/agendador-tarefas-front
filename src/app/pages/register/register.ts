@@ -1,5 +1,4 @@
 import { Component, ViewEncapsulation, signal } from '@angular/core';
-import { form, FormField, minLength, required } from '@angular/forms/signals';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatSelectModule } from '@angular/material/select';
@@ -22,7 +21,6 @@ import {
     MatSelectModule,
     PasswordField,
     ReactiveFormsModule,
-    FormField
   ],
   selector: 'app-register',
   styleUrl: './register.scss',
@@ -46,6 +44,20 @@ export class Register {
   get passwordControl(): FormControl {
     // A lógica para o componente pai fornece o controle password do tipo FormControl para o filho.
     return this.form.get('password') as FormControl;
+  }
+
+  get fullNameErrors(): string | null {
+    const FullNameControl = this.form.get('fullName');
+    if (FullNameControl?.hasError('required')) return 'O nome completo é obrigatório';
+    if (FullNameControl?.hasError('minlength')) return 'Cadastre um nome com mais de 3 letras';
+    return null;
+  }
+
+  get emailErrors(): string | null {
+    const emailControl = this.form.get('email');
+    if (emailControl?.hasError('required')) return 'O cadastro do e-mail é obrigatório';
+    if (emailControl?.hasError('minlength')) return 'Este e-mail é inválido';
+    return null;
   }
 
   submit() {
