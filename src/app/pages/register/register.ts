@@ -28,12 +28,9 @@ import {
   encapsulation: ViewEncapsulation.None,
 })
 export class Register {
-  // Propiedade que recebe os campos/controles do formulário.
-  // FormGroup agrupa controles de formulário para gerenciar seus valores e validações.
   form: FormGroup;
 
   constructor(private formBuilder: FormBuilder) {
-    // Lógica para criar os campos/controles do formulário. Todos são FormControl.
     this.form = this.formBuilder.group({
       fullName: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.email]],
