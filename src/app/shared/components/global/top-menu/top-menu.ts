@@ -31,4 +31,8 @@ export class TopMenu implements OnInit, OnDestroy {
   estarNaRotaRegister(): boolean {
     return this.rotaAtual === '/register';
   }
+
+  estarNaRotaLogin(): boolean {
+    return this.rotaAtual === '/login';
+  }
 }
