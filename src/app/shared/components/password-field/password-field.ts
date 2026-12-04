@@ -24,7 +24,7 @@ export class PasswordField {
 
   get passwordError(): string | null {
     const passwordControl = this.control;
-    if (passwordControl?.hasError('required')) return 'O cadastro da senha é obrigatório';
+    if (passwordControl?.hasError('required')) return 'A senha é obrigatório';
     if (passwordControl?.hasError('minlength')) return 'Cadastre uma senha com no mínimo 6 dígitos';
     return null;
   }
