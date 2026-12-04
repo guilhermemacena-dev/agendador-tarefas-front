@@ -5,13 +5,12 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { PasswordField } from '../../shared/components/password-field/password-field';
-import {
-  ReactiveFormsModule,
-  FormBuilder,
-  FormGroup,
-  FormControl,
-  Validators,
-} from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
+import { User } from '../../services/user.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Router } from '@angular/router';
+import { finalize } from 'rxjs';
+
 @Component({
   imports: [
     MatCardModule,
@@ -21,6 +20,7 @@ import {
     MatSelectModule,
     PasswordField,
     ReactiveFormsModule,
+    MatProgressSpinnerModule
   ],
   selector: 'app-register',
   styleUrl: './register.scss',
@@ -29,21 +29,27 @@ import {
 })
 export class Register {
   form: FormGroup;
+  isLoading = false;
 
-  constructor(private formBuilder: FormBuilder) {
+  constructor(
+    private formBuilder: FormBuilder,
+    private userService: User,
+    private router: Router
+
+  ) {
     this.form = this.formBuilder.group({
-      fullName: ['', [Validators.required, Validators.minLength(3)]],
+      nome: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      senha: ['', [Validators.required, Validators.minLength(6)]],
     });
   }
 
   get passwordControl(): FormControl {
-    return this.form.get('password') as FormControl;
+    return this.form.get('senha') as FormControl;
   }
 
   get fullNameErrors(): string | null {
-    const FullNameControl = this.form.get('fullName');
+    const FullNameControl = this.form.get('nome');
     if (FullNameControl?.hasError('required')) return 'O nome completo é obrigatório';
     if (FullNameControl?.hasError('minlength')) return 'Cadastre um nome com mais de 3 letras';
     return null;
@@ -61,6 +67,21 @@ export class Register {
       this.form.markAllAsTouched();
       return;
     }
-    console.log('formulário submetido', this.form.value);
+
+    const formData = this.form.value;
+
+    this.isLoading = true;
+
+    this.userService.register(formData)
+      .pipe(finalize(() => this.isLoading = false))
+      .subscribe({
+        next: (response) => {
+          this.router.navigate(['/login'])
+        },
+        error: (error) => {
+          console.error(`Erro ao registrar usuário`, error)
+        },
+      })
+
   }
 }

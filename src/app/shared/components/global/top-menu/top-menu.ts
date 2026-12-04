@@ -1,9 +1,10 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { NavigationEnd, Router, RouterLink, RouterModule } from '@angular/router';
-import { filter, Subscription } from 'rxjs';
+import { RouterLink, RouterModule } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { RouterState } from '../../../../core/router/router-state.service';
 
 @Component({
   imports: [MatToolbarModule, MatButtonModule, MatIconModule, RouterModule, RouterLink],
@@ -17,15 +18,10 @@ export class TopMenu implements OnInit, OnDestroy {
   rotaAtual: string = '';
   inscricaoRota!: Subscription;
 
-  constructor(private router: Router) {}
+  private routerService = inject(RouterState);
 
   ngOnInit(): void {
-    this.rotaAtual = this.router.url;
-    this.inscricaoRota = this.router.events
-      .pipe(filter((event) => event instanceof NavigationEnd))
-      .subscribe((evento: NavigationEnd) => {
-        this.rotaAtual = evento.url;
-      });
+    this.inscricaoRota = this.routerService.rotaAtual$.subscribe((url) => (this.rotaAtual = url));
   }
 
   ngOnDestroy(): void {
@@ -33,7 +29,6 @@ export class TopMenu implements OnInit, OnDestroy {
   }
 
   estarNaRotaRegister(): boolean {
-    return this.rotaAtual === '/register'
+    return this.rotaAtual === '/register';
   }
-
 }
