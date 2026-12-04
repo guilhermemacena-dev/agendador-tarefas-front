@@ -10,6 +10,7 @@ import { User, UserLoginPayload } from '../../services/user.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
+import { Auth } from '../../services/auth.service';
 
 @Component({
   imports: [
@@ -33,7 +34,8 @@ export class Login {
   constructor(
     private formBuilder: FormBuilder,
     private userService: User,
-    private router: Router
+    private router: Router,
+    private auth: Auth
 
   ) {
     this.form = this.formBuilder.group({
@@ -67,6 +69,7 @@ export class Login {
       .pipe(finalize(() => this.isLoading = false))
       .subscribe({
         next: (response) => {
+          this.auth.saveToken(response)
           this.router.navigate(['/'])
         },
         error: (error) => {
