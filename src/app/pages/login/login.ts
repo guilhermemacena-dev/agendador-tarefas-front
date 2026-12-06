@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, signal } from '@angular/core';
+import { Component, ViewEncapsulation} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatSelectModule } from '@angular/material/select';
@@ -62,7 +62,7 @@ export class Login {
     }
 
     const formData = this.form.value as UserLoginPayload;
-
+ 
     this.isLoading = true;
 
     this.userService.login(formData)
@@ -76,6 +76,5 @@ export class Login {
           console.error(`Erro ao entrar`, error)
         },
       })
-
   }
 }
