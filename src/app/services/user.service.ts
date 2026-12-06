@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, Service } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 interface UserRegisterPayload {
@@ -46,7 +46,7 @@ export interface UserLoginPayload {
   providedIn: 'root',
 })
 export class User {
-  private apiUrl = ' http://localhost:8084';
+  private apiUrl = 'http://localhost:8084';
 
   constructor(private http: HttpClient) { }
 
