@@ -5,13 +5,23 @@
     </a>
   </span>
 
-  <span class="spacer"></span>
-
+  @if (!estalogado) {
   <a matButton>Preços</a>
   <a matButton>Contatos</a>
 
   <span class="spacer"></span>
 
   <button matButton [disabled]="estarNaRotaLogin()" routerLink="/login">Entrar</button>
-  <button matButton="filled" [disabled]="estarNaRotaRegister()" routerLink="/register">Cadastrar-se</button>
+  <button matButton="filled" [disabled]="estarNaRotaRegister()" routerLink="/register">
+    Cadastrar-se
+  </button>
+  }
+
+  @if (estalogado) {
+  <div mat-card-avatar [matMenuTriggerFor]="menu" class="avatar-usuario">{{pegarInicialUsuario()}}</div>
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item>Meus dados</button>
+    <button mat-menu-item (click)="logout()">Sair</button>
+  </mat-menu>
+  }
 </mat-toolbar>

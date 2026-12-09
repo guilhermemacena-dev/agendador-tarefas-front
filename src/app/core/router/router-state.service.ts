@@ -1,5 +1,4 @@
-import { Injectable, Service } from '@angular/core';
-import { submit } from '@angular/forms/signals';
+import { Injectable } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { BehaviorSubject, filter } from 'rxjs';
 
@@ -14,10 +13,10 @@ export class RouterState {
     this.rotaAtualSubject$.next(this.router.url);
 
     this.router.events
-    .pipe(filter((event) => event instanceof NavigationEnd))
-    .subscribe((evento: NavigationEnd) => {
-      this.rotaAtualSubject$.next(evento.url)
-    })
-    
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe((evento: NavigationEnd) => {
+        this.rotaAtualSubject$.next(evento.url)
+      })
+
   }
 }

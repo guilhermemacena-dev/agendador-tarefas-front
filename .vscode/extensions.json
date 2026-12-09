@@ -1,5 +1,6 @@
 {
-  "recommendations": ["angular.ng-template"],
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.formatOnSave": true
+  "recommendations": [
+    "angular.ng-template",
+    "esbenp.prettier-vscode"
+  ]
 }
