@@ -10,6 +10,7 @@ import { User } from '../../services/user.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
+import { Auth } from '../../services/auth.service';
 
 @Component({
   imports: [
@@ -34,7 +35,8 @@ export class Register {
   constructor(
     private formBuilder: FormBuilder,
     private userService: User,
-    private router: Router
+    private router: Router,
+    private auth: Auth
 
   ) {
     this.form = this.formBuilder.group({
@@ -42,6 +44,12 @@ export class Register {
       email: ['', [Validators.required, Validators.email]],
       senha: ['', [Validators.required, Validators.minLength(6)]],
     });
+  }
+
+  ngOnInit(): void {
+    if (this.auth.isLoggedIn()) {
+      this.router.navigate(['/tasks'])
+    }
   }
 
   get passwordControl(): FormControl {
@@ -76,7 +84,7 @@ export class Register {
       .pipe(finalize(() => this.isLoading = false))
       .subscribe({
         next: (response) => {
-          this.router.navigate(['/login'])
+          this.router.navigate(['/tasks'])
         },
         error: (error) => {
           console.error(`Erro ao registrar usuário`, error)
