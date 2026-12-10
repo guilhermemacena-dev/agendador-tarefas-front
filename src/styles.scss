@@ -2,16 +2,12 @@
 
 html {
   height: 100%;
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$azure-palette,
+  @include mat.theme((color: (primary: mat.$azure-palette,
         tertiary: mat.$blue-palette,
       ),
       typography: Roboto,
       density: 0,
-    )
-  );
+    ));
 }
 
 body {
@@ -34,9 +30,11 @@ main {
 .padding-p {
   padding: 8px !important;
 }
+
 .padding-m {
   padding: 16px !important;
 }
+
 .padding-g {
   padding: 24px !important;
 }
