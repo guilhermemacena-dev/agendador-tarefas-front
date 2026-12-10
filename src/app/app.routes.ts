@@ -4,6 +4,7 @@ import { Login } from './pages/login/login';
 import { Home } from './pages/home/home';
 import { Tasks } from './pages/tasks/tasks';
 import { authGuard } from './guards/auth.guard';
+import { UserData } from './pages/user-data/user-data';
 
 export const routes: Routes = [
   {
@@ -22,5 +23,9 @@ export const routes: Routes = [
   {
     path: 'tasks',
     component: Tasks, canActivate: [authGuard]
+  },
+  {
+    path: 'user-data',
+    component: UserData, canActivate: [authGuard]
   }
 ];
