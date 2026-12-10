@@ -28,7 +28,7 @@ interface UserRegisterPayload {
 
 export interface UserResponse {
   nome: string;
-  emai: string;
+  email: string;
   enderecos:
     | [
         {
