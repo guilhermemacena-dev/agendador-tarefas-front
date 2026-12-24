@@ -15,7 +15,7 @@ import {
 import { User, UserLoginPayload } from '../../services/user.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { finalize, switchMap } from 'rxjs';
 import { Auth } from '../../services/auth.service';
 
 @Component({
@@ -85,21 +85,16 @@ export class Login {
 
     this.userService
       .login(formData)
-      .pipe(finalize(() => (this.isLoading = false)))
+      .pipe(
+        switchMap((token) => {
+          this.auth.saveToken(token);
+          return this.userService.loadUserProfile(token);
+        }),
+        finalize(() => (this.isLoading = false)),
+      )
       .subscribe({
-        next: (response) => {
-          this.auth.saveToken(response);
-          this.userService.getUserByEmail(response).subscribe({
-            next: (user) => {
-              this.auth.saveUser(user);
-            },
-          });
-
-          this.router.navigate(['/tasks']);
-        },
-        error: (error) => {
-          console.error(`Erro ao entrar`, error);
-        },
+        next: () => this.router.navigate(['/tasks']),
+        error: (error) => console.error('Erro ao entrar', error),
       });
   }
 }

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import {
@@ -11,13 +11,19 @@ import {
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { MatTimepickerModule } from '@angular/material/timepicker';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { provideNativeDateAdapter } from '@angular/material/core';
 
 export interface DialogField {
   name: string;
   label: string;
-  value?: string | number;
-  button?: { icon: string, callback: (value: string, dialogRef: MatDialogRef<ModalDialog>) => void }
-  type?: string;
+  value?: string | number | Date;
+  button?: {
+    icon: string;
+    callback: (value: string, dialogRef: MatDialogRef<ModalDialog>) => void;
+  };
+  type?: 'text' | 'number' | 'date' | 'time' | 'datetime';
   validators?: any[];
 }
 
@@ -36,8 +42,12 @@ interface DialogData {
     MatDialogActions,
     MatDialogTitle,
     ReactiveFormsModule,
-    MatIconModule
+    MatIconModule,
+    MatTimepickerModule,
+    MatDatepickerModule,
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideNativeDateAdapter()],
   selector: 'app-modal-dialog',
   styleUrl: './modal-dialog.scss',
   templateUrl: './modal-dialog.html',
@@ -53,7 +63,7 @@ export class ModalDialog {
     const controls: Record<string, any> = {};
 
     this.fields.forEach((field) => {
-      controls[field.name] = [field.value ?? '', field.validators || []]
+      controls[field.name] = [field.value ?? '', field.validators || []];
     });
 
     return controls;
@@ -62,7 +72,7 @@ export class ModalDialog {
   form: FormGroup = this.formBuilder.group(this.buildControls());
 
   onSave() {
-    this.dialogRef.close(this.form.value)
+    this.dialogRef.close(this.form.value);
   }
 
   onNoCancel(): void {
