@@ -21,7 +21,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     ReactiveFormsModule,
     MatListModule,
     MatIconModule,
-    MatTooltipModule
+    MatTooltipModule,
   ],
   selector: 'app-user-data',
   styleUrl: './user-data.scss',
@@ -41,9 +41,8 @@ export class UserData {
   });
 
   cadastrarEndereco() {
-
-    const token = this.auth.getToken()
-    if (!token) return
+    const token = this.auth.getToken();
+    if (!token) return;
 
     const formConfig: DialogField[] = [
       {
@@ -51,12 +50,12 @@ export class UserData {
         label: 'CEP',
         button: {
           icon: 'search',
-          callback: (cep: string) => this.buscarEnderecoPeloCep(cep, dialogRef)
+          callback: (cep: string) => this.buscarEnderecoPeloCep(cep, dialogRef),
         },
-        validators: [Validators.required]
+        validators: [Validators.required],
       },
       { name: 'rua', label: 'Rua' },
-      { name: 'numero', label: 'Numero', type: 'number', },
+      { name: 'numero', label: 'Numero', type: 'number' },
       { name: 'complemento', label: 'Complemento' },
       { name: 'cidade', label: 'Cidade' },
       { name: 'estado', label: 'Estado' },
@@ -70,8 +69,8 @@ export class UserData {
       if (result) {
         this.userService.saveEndereco(result, token).subscribe({
           next: () => console.log('Endereço cadastrado com sucesso', result),
-          error: () => console.log('Erro ao cadastrar endereço', result)
-        })
+          error: () => console.log('Erro ao cadastrar endereço', result),
+        });
       }
     });
   }
@@ -85,9 +84,8 @@ export class UserData {
     estado: string;
     cep: string;
   }) {
-
-    const token = this.auth.getToken()
-    if (!token) return
+    const token = this.auth.getToken();
+    if (!token) return;
 
     const formConfig: DialogField[] = [
       {
@@ -96,9 +94,9 @@ export class UserData {
         value: endereco.cep,
         button: {
           icon: 'search',
-          callback: (cep: string) => this.buscarEnderecoPeloCep(cep, dialogRef)
+          callback: (cep: string) => this.buscarEnderecoPeloCep(cep, dialogRef),
         },
-        validators: [Validators.required]
+        validators: [Validators.required],
       },
       { name: 'rua', label: 'Rua', value: endereco.rua },
       { name: 'numero', label: 'Numero', type: 'number', value: endereco.numero },
@@ -115,8 +113,8 @@ export class UserData {
       if (result) {
         this.userService.updateEndereco(endereco.id, result, token).subscribe({
           next: () => console.log('Endereço atualizado com sucesso', result),
-          error: () => console.log('Erro ao atualizar endereço', result)
-        })
+          error: () => console.log('Erro ao atualizar endereço', result),
+        });
       }
     });
   }
@@ -128,18 +126,16 @@ export class UserData {
           rua: response.logradouro,
           complemento: response.complemento,
           cidade: response.localidade,
-          estado: response.uf
+          estado: response.uf,
         });
       },
-      error: () => console.warn('CEP não encontrado')
-    })
+      error: () => console.warn('CEP não encontrado'),
+    });
   }
 
-
   cadastrarTelefone() {
-
-    const token = this.auth.getToken()
-    if (!token) return
+    const token = this.auth.getToken();
+    if (!token) return;
 
     const formConfig: DialogField[] = [
       { name: 'ddd', label: 'DDD', validators: [Validators.required] },
@@ -153,20 +149,24 @@ export class UserData {
       if (result) {
         this.userService.saveTelefone(result, token).subscribe({
           next: () => console.log('Telefone cadastrado com sucesso', result),
-          error: () => console.log('Erro ao cadastrar telefone', result)
-        })
+          error: () => console.log('Erro ao cadastrar telefone', result),
+        });
       }
     });
   }
 
-  editarTelefone(telefone: { id: number, ddd: string; numero: string }) {
-
-    const token = this.auth.getToken()
-    if (!token) return
+  editarTelefone(telefone: { id: number; ddd: string; numero: string }) {
+    const token = this.auth.getToken();
+    if (!token) return;
 
     const formConfig: DialogField[] = [
       { name: 'ddd', label: 'DDD', value: telefone.ddd, validators: [Validators.required] },
-      { name: 'numero', label: 'Numero', value: telefone.numero, validators: [Validators.required] },
+      {
+        name: 'numero',
+        label: 'Numero',
+        value: telefone.numero,
+        validators: [Validators.required],
+      },
     ];
     const dialogRef = this.dialog.open(ModalDialog, {
       data: { title: 'Editar Telefone', formConfig },
@@ -176,8 +176,8 @@ export class UserData {
       if (result) {
         this.userService.updateTelefone(telefone.id, result, token).subscribe({
           next: () => console.log('Telefone editado com sucesso', result),
-          error: () => console.log('Erro ao editar telefone', result)
-        })
+          error: () => console.log('Erro ao editar telefone', result),
+        });
       }
     });
   }

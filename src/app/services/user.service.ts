@@ -30,21 +30,25 @@ interface UserRegisterPayload {
 export interface UserResponse {
   nome: string;
   email: string;
-  enderecos: {
-    id: number;
-    rua: string;
-    numero: number;
-    complemento: string;
-    cidade: string;
-    estado: string;
-    cep: string;
-  }[] | null;
+  enderecos:
+    | {
+        id: number;
+        rua: string;
+        numero: number;
+        complemento: string;
+        cidade: string;
+        estado: string;
+        cep: string;
+      }[]
+    | null;
 
-  telefones: {
-    id: number;
-    numero: string;
-    ddd: string;
-  }[] | null;
+  telefones:
+    | {
+        id: number;
+        numero: string;
+        ddd: string;
+      }[]
+    | null;
 }
 
 export interface UserLoginPayload {
@@ -83,6 +87,15 @@ export class User {
     });
   }
 
+  loadUserProfile(token: string): Observable<UserResponse> {
+    return this.getUserByEmail(token).pipe(
+      tap((user) => {
+        this.setUser(user);
+        this.auth.saveUser(user);
+      }),
+    );
+  }
+
   getUserByEmail(token: string): Observable<UserResponse> {
     const email = this.getEmailFromToken(token);
     if (!email) throw new Error('Token Inválido');
@@ -100,63 +113,74 @@ export class User {
   }
 
   getEnderecoByCep(cep: string): Observable<any> {
-    return this.http.get<any>(`${this.apiUrl}/usuario/endereco/${cep}`)
+    return this.http.get<any>(`${this.apiUrl}/usuario/endereco/${cep}`);
   }
 
-  saveTelefone(body: { numero: string; ddd: string; }, token: string): Observable<any> {
+  saveTelefone(body: { numero: string; ddd: string }, token: string): Observable<any> {
     const headers = new HttpHeaders({ Authorization: `${token}` });
 
     return this.http.post<UserResponse>(`${this.apiUrl}/usuario/telefone`, body, { headers }).pipe(
       switchMap(() => this.getUserByEmail(token)),
-      tap(user => {
-        this.setUser(user)
-        this.auth.saveUser(user)
-      })
-    )
+      tap((user) => {
+        this.setUser(user);
+        this.auth.saveUser(user);
+      }),
+    );
   }
 
-  saveEndereco(body: {
-  }, token: string): Observable<any> {
+  saveEndereco(body: {}, token: string): Observable<any> {
     const headers = new HttpHeaders({ Authorization: `${token}` });
 
     return this.http.post<UserResponse>(`${this.apiUrl}/usuario/endereco`, body, { headers }).pipe(
       switchMap(() => this.getUserByEmail(token)),
-      tap(user => {
-        this.setUser(user)
-        this.auth.saveUser(user)
-      })
-    )
+      tap((user) => {
+        this.setUser(user);
+        this.auth.saveUser(user);
+      }),
+    );
   }
 
-  updateEndereco(id: number, body: {
-    rua: string;
-    numero: number;
-    complemento: string;
-    cidade: string;
-    estado: string;
-    cep: string;
-  }, token: string): Observable<any> {
+  updateEndereco(
+    id: number,
+    body: {
+      rua: string;
+      numero: number;
+      complemento: string;
+      cidade: string;
+      estado: string;
+      cep: string;
+    },
+    token: string,
+  ): Observable<any> {
     const headers = new HttpHeaders({ Authorization: `${token}` });
 
-    return this.http.put<UserResponse>(`${this.apiUrl}/usuario/endereco?id=${id}`, body, { headers }).pipe(
-      switchMap(() => this.getUserByEmail(token)),
-      tap(user => {
-        this.setUser(user)
-        this.auth.saveUser(user)
-      })
-    )
+    return this.http
+      .put<UserResponse>(`${this.apiUrl}/usuario/endereco?id=${id}`, body, { headers })
+      .pipe(
+        switchMap(() => this.getUserByEmail(token)),
+        tap((user) => {
+          this.setUser(user);
+          this.auth.saveUser(user);
+        }),
+      );
   }
 
-  updateTelefone(id: number, body: { numero: string; ddd: string; }, token: string): Observable<any> {
+  updateTelefone(
+    id: number,
+    body: { numero: string; ddd: string },
+    token: string,
+  ): Observable<any> {
     const headers = new HttpHeaders({ Authorization: `${token}` });
 
-    return this.http.put<UserResponse>(`${this.apiUrl}/usuario/telefone?id=${id}`, body, { headers }).pipe(
-      switchMap(() => this.getUserByEmail(token)),
-      tap(user => {
-        this.setUser(user)
-        this.auth.saveUser(user)
-      })
-    )
+    return this.http
+      .put<UserResponse>(`${this.apiUrl}/usuario/telefone?id=${id}`, body, { headers })
+      .pipe(
+        switchMap(() => this.getUserByEmail(token)),
+        tap((user) => {
+          this.setUser(user);
+          this.auth.saveUser(user);
+        }),
+      );
   }
 
   getUser(): UserResponse | null {

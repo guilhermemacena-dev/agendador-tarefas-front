@@ -15,6 +15,7 @@ export class Auth {
   getToken(): string | null {
     return localStorage.getItem(this.TOKEN_KEY);
   }
+
   saveUser(user: UserResponse): void {
     localStorage.setItem(this.USER, JSON.stringify(user));
   }
